@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aya Kocht · Portfolio </title>
+<title>Aya Kocht · Portfolio</title>
 <meta name="description" content="Portfolio d'Aya Kocht, étudiante en E-Business (ESSECT) : développement web et Business Intelligence.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Hanken+Grotesk:wght@400;500;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
@@ -139,7 +139,7 @@ footer{border-top:1px solid var(--line);padding:26px 32px;text-align:center;colo
 <body>
 <div id="bgfx" aria-hidden="true"></div>
 <aside class="side" id="side">
-  <div class="who"><img id="av" src="images/cvpicture.png" alt="Aya Kocht" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 56 56%22%3E%3Crect width=%2256%22 height=%2256%22 fill=%22%23ffb5c0%22/%3E%3Ctext x=%2228%22 y=%2236%22 font-size=%2222%22 font-family=%22sans-serif%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%238a4f5c%22%3EAK%3C/text%3E%3C/svg%3E'"><div><b data-t="name">Aya Kocht</b><small data-t="role">Étudiante E-Business</small></div></div>
+  <div class="who"><img id="av" src="cvpicture.png" alt="Aya Kocht" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 56 56%22%3E%3Crect width=%2256%22 height=%2256%22 fill=%22%23ffb5c0%22/%3E%3Ctext x=%2228%22 y=%2236%22 font-size=%2222%22 font-family=%22sans-serif%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%238a4f5c%22%3EAK%3C/text%3E%3C/svg%3E'"><div><b data-t="name">Aya Kocht</b><small data-t="role">Étudiante E-Business</small></div></div>
   <nav id="snav">
     <a href="#hero" data-t="n_home"></a><a href="#about" data-t="n_about"></a><a href="#education" data-t="n_edu"></a><a href="#skills" data-t="n_skills"></a><a href="#experience" data-t="n_exp"></a><a href="#projects" data-t="n_proj"></a><a href="#labs" data-t="n_labs"></a><a href="#engagement" data-t="n_eng"></a><a href="#languages" data-t="n_lang"></a><a href="#contact" data-t="n_contact"></a>
   </nav>
@@ -149,7 +149,7 @@ footer{border-top:1px solid var(--line);padding:26px 32px;text-align:center;colo
 <header class="top">
   <button class="ico burger" id="bg" aria-label="Menu">☰ <span data-t="menu"></span></button>
   <nav id="tnav"><a href="#projects" data-t="n_proj"></a><a href="#experience" data-t="n_exp"></a><a href="#labs" data-t="n_labs"></a><a href="#contact" data-t="n_contact"></a></nav>
-  <a class="btn" id="cvbtn" href="assets/Aya_Kocht_CV_FR.docx" download data-t="cv"></a>
+  <a class="btn" id="cvbtn" href="Aya_Kocht_CV_FR.docx" download data-t="cv"></a>
 </header>
 <main>
 <section id="hero" class="hero seen">
@@ -283,7 +283,7 @@ let L=0;
 function lang(i){L=i;const h=document.documentElement;h.lang=['fr','en','ar'][i];h.dir=i==2?'rtl':'ltr';
  $$('[data-t]').forEach(e=>e.textContent=T[e.dataset.t][i]);$$('[data-p]').forEach(e=>e.placeholder=T[e.dataset.p][i]);
  $$('#lg button').forEach(b=>b.classList.toggle('on',+b.dataset.l===i));
- $('#st').textContent=T[run?'pause':'start'][i];$('#cvbtn').href='assets/Aya_Kocht_CV_'+(i==0?'FR':'EN')+'.docx';margin();relab();try{localStorage.setItem('lang',i)}catch(e){}}
+ $('#st').textContent=T[run?'pause':'start'][i];$('#cvbtn').href='Aya_Kocht_CV_'+(i==0?'FR':'EN')+'.docx';margin();relab();try{localStorage.setItem('lang',i)}catch(e){}}
 $$('#lg button').forEach(b=>b.onclick=()=>lang(+b.dataset.l));
 /* theme */
 function theme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}}
