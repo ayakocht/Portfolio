@@ -139,7 +139,7 @@ footer{border-top:1px solid var(--line);padding:26px 32px;text-align:center;colo
 <body>
 <div id="bgfx" aria-hidden="true"></div>
 <aside class="side" id="side">
-  <div class="who"><img id="av" src="images/aya.jpg" alt="Aya Kocht" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 56 56%22%3E%3Crect width=%2256%22 height=%2256%22 fill=%22%23ffb5c0%22/%3E%3Ctext x=%2228%22 y=%2236%22 font-size=%2222%22 font-family=%22sans-serif%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%238a4f5c%22%3EAK%3C/text%3E%3C/svg%3E'"><div><b data-t="name">Aya Kocht</b><small data-t="role">Étudiante E-Business</small></div></div>
+  <div class="who"><img id="av" src="images/cvpicture.png" alt="Aya Kocht" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 56 56%22%3E%3Crect width=%2256%22 height=%2256%22 fill=%22%23ffb5c0%22/%3E%3Ctext x=%2228%22 y=%2236%22 font-size=%2222%22 font-family=%22sans-serif%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%238a4f5c%22%3EAK%3C/text%3E%3C/svg%3E'"><div><b data-t="name">Aya Kocht</b><small data-t="role">Étudiante E-Business</small></div></div>
   <nav id="snav">
     <a href="#hero" data-t="n_home"></a><a href="#about" data-t="n_about"></a><a href="#education" data-t="n_edu"></a><a href="#skills" data-t="n_skills"></a><a href="#experience" data-t="n_exp"></a><a href="#projects" data-t="n_proj"></a><a href="#labs" data-t="n_labs"></a><a href="#engagement" data-t="n_eng"></a><a href="#languages" data-t="n_lang"></a><a href="#contact" data-t="n_contact"></a>
   </nav>
@@ -149,7 +149,7 @@ footer{border-top:1px solid var(--line);padding:26px 32px;text-align:center;colo
 <header class="top">
   <button class="ico burger" id="bg" aria-label="Menu">☰ <span data-t="menu"></span></button>
   <nav id="tnav"><a href="#projects" data-t="n_proj"></a><a href="#experience" data-t="n_exp"></a><a href="#labs" data-t="n_labs"></a><a href="#contact" data-t="n_contact"></a></nav>
-  <a class="btn" href="assets/CV_Aya_Kocht.pdf" download data-t="cv"></a>
+  <a class="btn" id="cvbtn" href="assets/Aya_Kocht_CV_FR.docx" download data-t="cv"></a>
 </header>
 <main>
 <section id="hero" class="hero seen">
@@ -242,7 +242,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const T={
 name:['Aya Kocht','Aya Kocht','آية كوشت'],role:['Étudiante E-Business','E-Business student','طالبة أعمال إلكترونية'],
 n_home:['Accueil','Home','الرئيسية'],n_about:['À propos','About','نبذة'],n_edu:['Formation','Education','التكوين'],n_skills:['Compétences','Skills','المهارات'],n_exp:['Expérience','Experience','الخبرة'],n_proj:['Projets','Projects','المشاريع'],n_labs:['Mini-labs','Mini-labs','مختبرات صغيرة'],n_eng:['Engagement','Engagement','الالتزام'],n_lang:['Langues','Languages','اللغات'],n_contact:['Contact','Contact','اتصال'],
-cv:['Mon CV (PDF)','My CV (PDF)','سيرتي الذاتية'],seework:['Voir mes projets','See my work','شاهد مشاريعي'],hire:['Me contacter','Get in touch','تواصل معي'],
+cv:['Mon CV','My CV','سيرتي الذاتية'],seework:['Voir mes projets','See my work','شاهد مشاريعي'],hire:['Me contacter','Get in touch','تواصل معي'],
 h1:['Je construis des applications web et je fais parler les données.','I build web apps and make data talk.','أبني تطبيقات ويب وأجعل البيانات تتكلم.'],
 bio:['Étudiante en dernière année de Licence E-Business à l’ESSECT. Je cherche un stage PFE à partir de février 2027 pour concevoir une application web en entreprise.','Final-year E-Business student at ESSECT. I’m looking for a PFE internship from February 2027 to build a web application in a company.','طالبة في السنة الأخيرة إجازة أعمال إلكترونية بالمعهد. أبحث عن تربص نهاية الدراسة من فيفري 2027 لتطوير تطبيق ويب داخل مؤسسة.'],
 f1:['enregistrements chargés par mon pipeline ETL','records loaded by my ETL pipeline','سجل حمّله خط ETL الخاص بي'],f2:['alertes de force brute repérées en SQL','brute-force alerts spotted with SQL','تنبيه قوة غاشمة اكتُشف عبر SQL'],f3:['tentative réussie dans ces alertes','successful attempts among them','محاولة ناجحة بينها'],f4:['langues parlées','spoken languages','لغات'],
@@ -283,7 +283,7 @@ let L=0;
 function lang(i){L=i;const h=document.documentElement;h.lang=['fr','en','ar'][i];h.dir=i==2?'rtl':'ltr';
  $$('[data-t]').forEach(e=>e.textContent=T[e.dataset.t][i]);$$('[data-p]').forEach(e=>e.placeholder=T[e.dataset.p][i]);
  $$('#lg button').forEach(b=>b.classList.toggle('on',+b.dataset.l===i));
- $('#st').textContent=T[run?'pause':'start'][i];margin();relab();try{localStorage.setItem('lang',i)}catch(e){}}
+ $('#st').textContent=T[run?'pause':'start'][i];$('#cvbtn').href='assets/Aya_Kocht_CV_'+(i==0?'FR':'EN')+'.docx';margin();relab();try{localStorage.setItem('lang',i)}catch(e){}}
 $$('#lg button').forEach(b=>b.onclick=()=>lang(+b.dataset.l));
 /* theme */
 function theme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}}
