@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aya Kocht · Portfolio</title>
+<meta name="description" content="Portfolio d'Aya Kocht, étudiante en E-Business (ESSECT) : développement web et Business Intelligence.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Hanken+Grotesk:wght@400;500;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f3f7;--panel:#fff;--ink:#1c1620;--mute:#4d4353;--soft:#352b3b;--line:#e2dde7;--rose:#ffb5c0;--plum:#8a4f5c;--code:#1c1620;--codeink:#f4e9ee;--side:260px;--top:60px}
+:root[data-theme=dark]{--bg:#120e15;--panel:#1b151f;--ink:#f3ecf4;--mute:#cbc1d0;--soft:#ece4ef;--line:#33293a;--plum:#ffb5c0;--code:#0b080d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--top) + 16px)}
+body{font:400 1rem/1.65 'Hanken Grotesk',sans-serif;background:var(--bg);color:var(--ink);padding-inline-start:var(--side);transition:background .3s,color .3s}
+html[lang=ar] body,html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{font-family:'Cairo',sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.1;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--plum);outline-offset:3px;border-radius:4px}
+/* sidebar */
+.side{position:fixed;inset-block:0;inset-inline-start:0;width:var(--side);background:var(--panel);border-inline-end:1px solid var(--line);padding:24px 18px;display:flex;flex-direction:column;gap:18px;z-index:60;overflow-y:auto;transition:transform .35s}
+.who{display:flex;align-items:center;gap:12px}
+.who img{width:56px;height:56px;border-radius:18px 50% 18px 50%;object-fit:cover;background:var(--rose)}
+.who b{font:700 1.1rem 'Bricolage Grotesque';display:block;line-height:1.2}.who small{color:var(--mute);font-size:.8rem}
+.side nav{display:flex;flex-direction:column;gap:2px;flex:1}
+.side nav a{display:block;padding:10px 14px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600;font-size:1rem;border-inline-start:3px solid transparent;transition:.2s}
+.side nav a:hover{background:color-mix(in srgb,var(--rose) 35%,transparent)}
+.side nav a.on{color:#3b1f28;background:var(--rose);border-inline-start-color:var(--plum);font-weight:700}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:flex;border:1.5px solid var(--ink);border-radius:30px;overflow:hidden}
+.seg button{border:0;background:none;color:var(--ink);padding:6px 11px;font:700 .78rem inherit;font-family:inherit;cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.ico{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:50%;background:none;color:var(--ink);cursor:pointer;font-size:1rem}
+/* topbar */
+.top{position:fixed;top:0;inset-inline-start:var(--side);inset-inline-end:0;height:var(--top);background:var(--panel);border-bottom:3px solid var(--rose);box-shadow:0 6px 20px rgba(60,30,50,.12);display:flex;align-items:center;justify-content:space-between;padding-inline:28px;z-index:50}
+.top nav{display:flex;gap:8px}.top nav a{text-decoration:none;font-weight:700;font-size:1rem;color:var(--ink);padding:8px 16px;border-radius:10px}
+.top nav a:hover,.top nav a.on{background:var(--rose);color:#3b1f28}
+.btn{display:inline-block;padding:10px 20px;border-radius:12px 4px 12px 4px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;border:0;cursor:pointer;font-family:inherit;font-size:.92rem;transition:transform .2s}
+.btn:hover{transform:translateY(-2px) rotate(-1deg)}.btn.alt{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.burger{display:none;width:auto;height:40px;padding:0 16px;border-radius:12px;background:var(--ink);color:var(--bg);border:0;font:700 .95rem inherit;font-family:inherit}.veil{display:none}
+main{max-width:1000px;margin:0 auto;padding:calc(var(--top) + 24px) 32px 40px}
+section{padding:72px 0 8px}
+h2{font-size:clamp(1.8rem,3.4vw,2.5rem);margin-bottom:8px;position:relative;display:inline-block}
+h2::after{content:'';display:block;height:6px;background:var(--rose);width:100%;transform-origin:left;transform:scaleX(0);transition:transform .8s .1s cubic-bezier(.2,.8,.2,1);margin-top:6px;border-radius:3px}
+[dir=rtl] h2::after{transform-origin:right}
+section.seen h2::after{transform:scaleX(1)}
+.lead{color:var(--soft);font-size:1.05rem;max-width:60ch;margin-bottom:28px}
+/* hero */
+.hero{padding-top:40px;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800;margin-bottom:14px}
+.hero p{color:var(--soft);font-size:1.1rem;max-width:52ch;margin-bottom:20px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.soc{display:flex;gap:16px;font-weight:700;font-size:.9rem}.soc a{text-decoration:underline;text-decoration-color:var(--rose);text-decoration-thickness:3px;text-underline-offset:4px}
+.term{background:var(--code);color:var(--codeink);border-radius:18px 4px 18px 4px;padding:18px 20px;font:500 .88rem/1.7 ui-monospace,Consolas,monospace;box-shadow:10px 10px 0 var(--rose);direction:ltr;text-align:left;min-height:210px}
+.term i{font-style:normal;color:var(--rose)}.term .k{color:#9ad1ff}.term .dim{color:#9a8f9f}
+.term .res{opacity:0;transition:opacity .6s}.term .res.show{opacity:1}
+.caret{display:inline-block;width:8px;height:1em;background:var(--rose);vertical-align:-2px;animation:b 1s steps(2) infinite}
+@keyframes b{50%{opacity:0}}
+.strip{overflow:hidden;border-block:1px solid var(--line);margin:44px 0 0;padding:12px 0;white-space:nowrap}
+.strip div{display:inline-block;animation:mq 32s linear infinite;font:700 1.05rem 'Bricolage Grotesque';color:var(--mute)}
+.strip span{margin-inline:18px}.strip span::before{content:'✦';color:var(--rose);margin-inline-end:36px}
+@keyframes mq{to{transform:translateX(-50%)}}[dir=rtl] .strip div{animation-direction:reverse}
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin-top:16px;border:1px solid var(--line);border-radius:6px 24px 6px 24px;overflow:hidden;background:var(--panel)}
+.facts div{padding:18px 20px;border-inline-end:1px solid var(--line)}.facts b{display:block;font:800 1.9rem 'Bricolage Grotesque';color:var(--plum)}.facts span{color:var(--mute);font-size:.86rem}
+/* cards */
+.box{background:var(--panel);border:1px solid var(--line);padding:24px;border-radius:6px 24px 6px 24px;position:relative;overflow:hidden}
+.glow::before{content:'';position:absolute;inset:0;background:radial-gradient(260px circle at var(--x,50%) var(--y,50%),color-mix(in srgb,var(--rose) 35%,transparent),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.glow:hover::before{opacity:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.box h3{font-size:1.2rem;margin-bottom:6px}.box p,.box li{color:var(--soft);font-size:1rem}
+.box ul{padding-inline-start:18px;margin:10px 0}.box li{margin-bottom:6px}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:20px;background:color-mix(in srgb,var(--rose) 30%,transparent);color:var(--plum);margin:10px 6px 0 0}
+.role{color:var(--plum);font-weight:700;font-size:.88rem;margin-bottom:8px}
+.skl{display:grid;gap:14px}.skl .box h3{margin-bottom:10px}
+.lv{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.lv em{font-style:normal;font-weight:700;font-size:.8rem;min-width:100px;color:var(--plum)}
+.lv span{border:1px solid var(--line);padding:3px 11px;border-radius:20px;font-size:.85rem;background:var(--bg)}
+/* timeline */
+.tl{border-inline-start:2px solid var(--line);padding-inline-start:26px;display:grid;gap:26px;margin-inline-start:6px}
+.tl article{position:relative}.tl article::before{content:'';position:absolute;inset-inline-start:-35px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--plum)}
+.tl time{font-weight:700;font-size:.84rem;color:var(--plum)}.tl h3{font-size:1.2rem;margin:2px 0}.tl .co{font-weight:700;font-size:.92rem}
+.tl ul{margin:8px 0 0;padding-inline-start:18px;color:var(--soft);font-size:1rem}.tl li{margin-bottom:5px}
+/* labs */
+.lab label{display:block;font-size:.82rem;font-weight:700;color:var(--mute);margin:10px 0 4px}
+.lab input[type=number]{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.out{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--bg);font-weight:700;border-inline-start:4px solid var(--rose)}
+.pw{font:600 1rem ui-monospace,monospace;word-break:break-all;direction:ltr;text-align:left}
+.clock{font:800 3rem 'Bricolage Grotesque';letter-spacing:.02em;direction:ltr}
+.lab .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.lab .btn{padding:8px 16px;font-size:.85rem}
+pre{background:var(--code);color:var(--codeink);padding:14px;border-radius:10px;overflow:auto;font-size:.78rem;line-height:1.5;max-height:230px;direction:ltr;text-align:left}
+/* contact */
+.cwrap{display:grid;grid-template-columns:1fr 1.1fr;gap:24px}
+.clist{display:grid;gap:12px;align-content:start}.clist a,.clist div{padding:14px 18px;border:1px solid var(--line);border-radius:6px 18px 6px 18px;background:var(--panel);text-decoration:none;display:block}
+.clist small{color:var(--mute);display:block;font-size:.78rem}.clist b{word-break:break-all}
+.clist a:hover{border-color:var(--plum)}
+form{display:grid;gap:12px}
+form input,form textarea{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit}
+form textarea{min-height:130px;resize:vertical}
+#fb{font-weight:700;color:var(--plum);min-height:1.4em}
+main,footer{position:relative;z-index:1}
+#bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(620px circle at 88% 8%,color-mix(in srgb,var(--rose) 38%,transparent),transparent 70%),radial-gradient(560px circle at 8% 78%,rgba(111,140,255,.13),transparent 70%),radial-gradient(520px circle at 72% 94%,rgba(47,168,138,.10),transparent 70%)}
+#bgfx span{position:absolute;white-space:nowrap;font:500 .8rem ui-monospace,Consolas,monospace;direction:ltr;animation:cdr linear infinite}
+#bgfx .c1{color:color-mix(in srgb,var(--plum) 24%,transparent)}#bgfx .c2{color:rgba(111,140,255,.26)}#bgfx .c3{color:rgba(47,168,138,.26)}
+@keyframes cdr{0%{transform:translateY(0);opacity:0}15%,85%{opacity:1}100%{transform:translateY(-38vh);opacity:0}}
+.lab:nth-child(3n+1){border-top:4px solid var(--rose)}.lab:nth-child(3n+2){border-top:4px solid #9db4ff}.lab:nth-child(3n){border-top:4px solid #8fd8c5}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.keys button{padding:10px 0;border-radius:10px;border:1px solid var(--line);font:700 .95rem inherit;font-family:inherit;cursor:pointer;transition:transform .12s}
+.keys button:active{transform:scale(.92)}
+.keys .num{background:var(--bg);color:var(--ink)}.keys .op{background:var(--rose);color:#4a2a33;border-color:var(--rose)}.keys .eq{background:var(--ink);color:var(--bg)}.keys .clr{background:#f7c6c6;color:#8a2230;border-color:#f7c6c6}
+.tdl{list-style:none;margin:10px 0 0;padding:0}.tdl li{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;margin-bottom:6px;border-radius:8px;background:var(--bg);cursor:pointer}
+.tdl li.done span{text-decoration:line-through;opacity:.5}.tdl button{border:0;background:none;color:var(--plum);font-size:1.1rem;cursor:pointer}
+.lab select,.lab input[type=text]{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin-bottom:8px}
+.inl{display:flex;gap:8px}.inl>*{flex:1}
+.opts{display:grid;gap:8px;margin-top:10px}.opts .btn{text-align:start;border-radius:10px}
+.ttt{display:grid;grid-template-columns:repeat(3,64px);gap:6px;margin:10px 0}
+.ttt button{height:64px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font:800 1.7rem 'Bricolage Grotesque';cursor:pointer}.ttt .X{color:var(--plum)}.ttt .O{color:#4f74e8}
+.pr{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}.pr .btn{padding:6px 14px;font-size:.8rem}
+.chrome{font:600 .75rem ui-monospace,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px 8px 0 0;padding:6px 12px;color:var(--mute);direction:ltr}
+.shopbody{border:1px solid var(--line);border-top:0;padding:14px;border-radius:0 0 8px 8px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tabs{display:flex;gap:8px;margin:12px 0}.tabs .btn{padding:8px 16px;font-size:.85rem}
+.fcard{background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--rose);border-radius:6px 24px 6px 24px;padding:26px;box-shadow:10px 10px 0 color-mix(in srgb,var(--rose) 45%,transparent)}
+.fcard h3{font-size:1.25rem;margin-bottom:16px}
+.fld{position:relative}.fld input,.fld textarea{padding:20px 16px 8px}
+.fld label{position:absolute;inset-inline-start:12px;top:15px;padding:0 4px;color:var(--mute);font-size:.95rem;pointer-events:none;transition:.18s}
+.fld input:focus+label,.fld textarea:focus+label,.fld input:not(:placeholder-shown)+label,.fld textarea:not(:placeholder-shown)+label{top:4px;font-size:.72rem;font-weight:700;color:var(--plum)}
+.fld input:focus,.fld textarea:focus{border-color:var(--plum);outline:0;box-shadow:0 0 0 4px color-mix(in srgb,var(--rose) 40%,transparent)}
+@media(max-width:700px){.shopbody{grid-template-columns:1fr}}
+.abt{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:start}.brief div{padding:12px 0;border-bottom:1px dashed var(--line)}.brief div:last-child{border:0}.brief small{display:block;color:var(--plum);font-weight:700;font-size:.82rem}.brief b{font-size:1rem}
+@media(max-width:760px){.abt{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:26px 32px;text-align:center;color:var(--mute);font-size:.88rem}
+@media(max-width:960px){body{padding-inline-start:0}.top{inset-inline-start:0;padding-inline:16px}.top nav{gap:14px}
+.side{transform:translateX(-100%)}[dir=rtl] .side{transform:translateX(100%)}.side.open{transform:none}
+.veil.open{display:block;position:fixed;inset:0;background:#0007;z-index:55}
+.burger{display:inline-block}.hero,.cwrap{grid-template-columns:1fr}main{padding-inline:18px}}
+@media(max-width:560px){.top nav a:nth-child(n+3){display:none}.top .btn{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}h2::after{transform:scaleX(1)}}
+</style>
+</head>
+<body>
+<div id="bgfx" aria-hidden="true"></div>
+<aside class="side" id="side">
+  <div class="who"><img id="av" src="images/aya.jpg" alt="Aya Kocht" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 56 56%22%3E%3Crect width=%2256%22 height=%2256%22 fill=%22%23ffb5c0%22/%3E%3Ctext x=%2228%22 y=%2236%22 font-size=%2222%22 font-family=%22sans-serif%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%238a4f5c%22%3EAK%3C/text%3E%3C/svg%3E'"><div><b data-t="name">Aya Kocht</b><small data-t="role">Étudiante E-Business</small></div></div>
+  <nav id="snav">
+    <a href="#hero" data-t="n_home"></a><a href="#about" data-t="n_about"></a><a href="#education" data-t="n_edu"></a><a href="#skills" data-t="n_skills"></a><a href="#experience" data-t="n_exp"></a><a href="#projects" data-t="n_proj"></a><a href="#labs" data-t="n_labs"></a><a href="#engagement" data-t="n_eng"></a><a href="#languages" data-t="n_lang"></a><a href="#contact" data-t="n_contact"></a>
+  </nav>
+  <div class="tools"><div class="seg" id="lg"><button data-l="0" class="on">FR</button><button data-l="1">EN</button><button data-l="2">AR</button></div><button class="ico" id="th" aria-label="Thème">◐</button></div>
+</aside>
+<div class="veil" id="veil"></div>
+<header class="top">
+  <button class="ico burger" id="bg" aria-label="Menu">☰ <span data-t="menu"></span></button>
+  <nav id="tnav"><a href="#projects" data-t="n_proj"></a><a href="#experience" data-t="n_exp"></a><a href="#labs" data-t="n_labs"></a><a href="#contact" data-t="n_contact"></a></nav>
+  <a class="btn" href="assets/CV_Aya_Kocht.pdf" download data-t="cv"></a>
+</header>
+<main>
+<section id="hero" class="hero seen">
+  <div>
+    <h1 data-t="h1"></h1>
+    <p data-t="bio"></p>
+    <div class="cta"><a class="btn" href="#projects" data-t="seework"></a><a class="btn alt" href="#contact" data-t="hire"></a></div>
+    <div class="soc"><a href="https://www.linkedin.com/in/aya-kocht-24238333a/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/ayakocht" target="_blank" rel="noopener">GitHub</a><a href="mailto:ayakocht79@gmail.com">Email</a></div>
+  </div>
+  <div class="term" aria-label="SQL">
+    <span class="dim">-- aya.sql</span><br><span id="q"></span><span class="caret"></span>
+    <div class="res" id="res"><br><span class="dim">name&nbsp;&nbsp;&nbsp;│ </span>Aya Kocht<br><span class="dim">goal&nbsp;&nbsp;&nbsp;│ </span><i>PFE · web + BI</i><br><span class="dim">start&nbsp;&nbsp;│ </span>2027-02<br><span class="dim">city&nbsp;&nbsp;&nbsp;│ </span>Tunis</div>
+  </div>
+</section>
+<div class="strip" aria-hidden="true"><div id="mq"></div></div>
+
+
+<section id="about"><h2 data-t="n_about"></h2><div class="abt"><div class="box"><p data-t="about1"></p><br><p data-t="about2"></p><br><p data-t="about3"></p></div><div class="box brief"><h3 data-t="ab_h"></h3><div><small data-t="ab1l"></small><b data-t="ab1v"></b></div><div><small data-t="ab2l"></small><b data-t="ab2v"></b></div><div><small data-t="ab3l"></small><b data-t="ab3v"></b></div><div><small data-t="ab4l"></small><b data-t="ab4v"></b></div></div></div></section>
+
+<section id="education"><h2 data-t="n_edu"></h2><div class="tl"><article><time data-t="edu_d"></time><h3 data-t="edu_t"></h3><p class="co" data-t="edu_s"></p></article></div></section>
+
+<section id="skills"><h2 data-t="n_skills"></h2><p class="lead" data-t="skills_l"></p>
+<div class="skl">
+ <div class="box"><h3 data-t="s1"></h3><div class="lv"><em data-t="adv"></em><span>PHP</span><span>JavaScript</span><span>MySQL</span><span>HTML / CSS</span><span>Python</span></div><div class="lv"><em data-t="mid"></em><span>Java</span><span>C / C#</span><span>Laravel</span><span>Bootstrap</span><span>API REST</span></div><div class="lv"><em data-t="learn"></em><span>React</span></div></div>
+ <div class="box"><h3 data-t="s2"></h3><div class="lv"><em data-t="adv"></em><span>SQL (PostgreSQL)</span><span>Pandas</span><span>ETL</span><span>SQLAlchemy</span><span>Tableau</span></div><div class="lv"><em data-t="mid"></em><span>Jupyter</span><span>DBeaver</span><span>Matplotlib / Seaborn</span></div></div>
+ <div class="box"><h3 data-t="s3"></h3><div class="lv"><span>Git</span><span>GitHub</span><span>VS Code</span><span>Wazuh (SIEM)</span></div></div>
+</div></section>
+
+<section id="experience"><h2 data-t="n_exp"></h2><p class="lead" data-t="exp_l"></p>
+<div class="tl">
+ <article><time data-t="x1d"></time><h3 data-t="x1t"></h3><p class="co">FUBA · <span data-t="x1c"></span></p><ul><li data-t="x1a"></li><li data-t="x1b"></li><li data-t="x1c2"></li></ul><div class="facts">  <div><b>815 738</b><span data-t="f1"></span></div><div><b>37 000+</b><span data-t="f2"></span></div><div><b>0</b><span data-t="f3"></span></div></div></article>
+ <article><time data-t="x2d"></time><h3 data-t="x2t"></h3><p class="co">ETS Hamza · Bizerte</p><ul><li data-t="x2a"></li><li data-t="x2b"></li></ul></article>
+ <article><time data-t="x3d"></time><h3 data-t="x3t"></h3><p class="co" data-t="x3c"></p><ul><li data-t="x3a"></li><li data-t="x3b"></li></ul></article>
+</div></section>
+
+<section id="projects"><h2 data-t="n_proj"></h2><p class="lead" data-t="proj_l"></p>
+<div class="grid">
+ <div class="box glow"><p class="role" data-t="p1r"></p><h3>ChallengeHub</h3><p data-t="p1d"></p><ul><li data-t="p1a"></li><li data-t="p1b"></li></ul><span class="tag">PHP</span><span class="tag">MVC</span><span class="tag">MySQL</span><span class="tag">API REST</span></div>
+ <div class="box glow"><p class="role" data-t="p2r"></p><h3>Wazuh SIEM · BI</h3><p data-t="p2d"></p><ul><li data-t="p2a"></li><li data-t="p2b"></li></ul><span class="tag">Python</span><span class="tag">PostgreSQL</span><span class="tag">Tableau</span><span class="tag">ETL</span></div>
+</div></section>
+
+<section id="labs"><h2 data-t="n_labs"></h2><p class="lead" data-t="labs_l"></p>
+<div class="grid">
+ <div class="box lab glow"><h3 data-t="l1"></h3><label data-t="l1a"></label><input type="number" id="ht" value="50"><label data-t="l1b"></label><input type="number" id="pv" value="70"><div class="out" id="mo"></div><small style="color:var(--mute)" data-t="tva"></small></div>
+ <div class="box lab glow"><h3 data-t="l2"></h3><label><span data-t="len"></span> : <span id="ln">14</span></label><input type="range" id="len" min="8" max="32" value="14" style="width:100%;accent-color:var(--plum)"><div class="out pw" id="pw"></div><div class="row"><button class="btn" id="gen" data-t="gen"></button><button class="btn alt" id="cp" data-t="copy"></button></div></div>
+ <div class="box lab glow"><h3 data-t="l3"></h3><div class="clock" id="ck">25:00</div><div class="row"><button class="btn" id="st" data-t="start"></button><button class="btn alt" id="rs" data-t="reset"></button></div></div>
+ <div class="box lab glow"><h3 data-t="l5"></h3><div class="out" id="cd" dir="ltr" style="text-align:right">0</div><div class="keys" id="ck2"></div></div>
+ <div class="box lab glow"><h3 data-t="l6"></h3><div class="inl"><input type="text" id="ti" data-p="todoph"><button class="btn" id="ta" style="flex:0 0 auto;margin-bottom:8px" data-t="add"></button></div><ul class="tdl" id="tdl"></ul></div>
+ <div class="box lab glow"><h3 data-t="l7"></h3><select id="cs"></select><div class="inl"><input type="number" id="ca" value="100"><input type="number" id="cr" step="0.01" value="3.4"></div><div class="out" id="co"></div><small style="color:var(--mute)" data-t="rate"></small></div>
+ <div class="box lab glow"><h3 data-t="l8"></h3><div id="qz"></div></div>
+ <div class="box lab glow"><h3 data-t="l9"></h3><div class="ttt" id="tb" dir="ltr"></div><div class="out" id="ts"></div><div class="row"><button class="btn alt" id="tr" data-t="replay"></button></div></div>
+ <div class="box lab glow" style="grid-column:1/-1"><h3 data-t="l10"></h3><p data-t="l10d"></p><div class="tabs"><button class="btn" id="tdm" data-t="demo"></button><button class="btn alt" id="tcd" data-t="code"></button></div>
+  <div id="sdemo"><div class="chrome">localhost/panier.php</div><div class="shopbody"><div id="sp"></div><div><b data-t="cart"></b><div id="sc" style="margin:8px 0"></div><div class="out" id="stt"></div><div class="row"><button class="btn alt" id="sx" data-t="clear"></button></div></div></div></div>
+  <div id="scode" hidden><pre id="shopcode"></pre><div class="row"><button class="btn alt" id="cps" data-t="copy"></button><button class="btn" id="dls" data-t="dl"></button></div></div></div>
+ <div class="box lab glow" style="grid-column:1/-1"><h3 data-t="l4"></h3><p data-t="l4d"></p><br><pre id="php">&lt;?php
+$pdo = new PDO('mysql:host=localhost;dbname=demo;charset=utf8mb4', 'root', '');
+$pdo-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  $nom = trim($_POST['nom'] ?? '');
+  $email = trim($_POST['email'] ?? '');
+  $mdp = $_POST['mdp'] ?? '';
+  if ($nom === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($mdp) &lt; 6) {
+    $msg = 'Données invalides.';
+  } else {
+    $st = $pdo-&gt;prepare('INSERT INTO users(nom,email,mdp) VALUES(?,?,?)');
+    $st-&gt;execute([$nom, $email, password_hash($mdp, PASSWORD_DEFAULT)]);
+    $msg = 'Inscription réussie !';
+  }
+}</pre><div class="row"><button class="btn alt" id="cphp" data-t="copy"></button></div></div>
+</div></section>
+
+<section id="engagement"><h2 data-t="n_eng"></h2>
+<div class="grid"><div class="box"><h3 data-t="e1t"></h3><p data-t="e1d"></p></div><div class="box"><h3 data-t="e2t"></h3><p data-t="e2d"></p></div></div></section>
+
+<section id="languages"><h2 data-t="n_lang"></h2>
+<div class="box"><div class="lv"><em data-t="ar_"></em><span data-t="native"></span></div><div class="lv"><em data-t="fr_"></em><span data-t="fluent"></span></div><div class="lv"><em data-t="en_"></em><span data-t="upper"></span></div></div></section>
+
+<section id="contact"><h2 data-t="c_t"></h2><p class="lead" data-t="c_l"></p>
+<div class="cwrap">
+ <div class="clist"><a href="mailto:ayakocht79@gmail.com"><small>Email</small><b>ayakocht79@gmail.com</b></a><a href="tel:+21655825789"><small data-t="tel"></small><b dir="ltr">+216 55 825 789</b></a><a href="https://www.linkedin.com/in/aya-kocht-24238333a/" target="_blank" rel="noopener"><small>LinkedIn</small><b>in/aya-kocht-24238333a</b></a><a href="https://github.com/ayakocht" target="_blank" rel="noopener"><small>GitHub</small><b>github.com/ayakocht</b></a></div>
+ <form id="cf" class="fcard"><h3 data-t="fh"></h3><div class="fld"><input name="name" placeholder=" " required><label data-t="ph_n"></label></div><div class="fld"><input name="email" type="email" placeholder=" " required><label data-t="ph_e"></label></div><div class="fld"><textarea name="message" placeholder=" " required></textarea><label data-t="ph_m"></label></div><button class="btn" data-t="send"></button><div id="fb" role="status"></div></form>
+</div></section>
+</main>
+<footer>© 2026 Aya Kocht · ESSECT</footer>
+
+<script>
+(()=>{
+const FORM_ID='YOUR_FORM_ID'; // Formspree : https://formspree.io (voir README)
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T={
+name:['Aya Kocht','Aya Kocht','آية كوشت'],role:['Étudiante E-Business','E-Business student','طالبة أعمال إلكترونية'],
+n_home:['Accueil','Home','الرئيسية'],n_about:['À propos','About','نبذة'],n_edu:['Formation','Education','التكوين'],n_skills:['Compétences','Skills','المهارات'],n_exp:['Expérience','Experience','الخبرة'],n_proj:['Projets','Projects','المشاريع'],n_labs:['Mini-labs','Mini-labs','مختبرات صغيرة'],n_eng:['Engagement','Engagement','الالتزام'],n_lang:['Langues','Languages','اللغات'],n_contact:['Contact','Contact','اتصال'],
+cv:['Mon CV (PDF)','My CV (PDF)','سيرتي الذاتية'],seework:['Voir mes projets','See my work','شاهد مشاريعي'],hire:['Me contacter','Get in touch','تواصل معي'],
+h1:['Je construis des applications web et je fais parler les données.','I build web apps and make data talk.','أبني تطبيقات ويب وأجعل البيانات تتكلم.'],
+bio:['Étudiante en dernière année de Licence E-Business à l’ESSECT. Je cherche un stage PFE à partir de février 2027 pour concevoir une application web en entreprise.','Final-year E-Business student at ESSECT. I’m looking for a PFE internship from February 2027 to build a web application in a company.','طالبة في السنة الأخيرة إجازة أعمال إلكترونية بالمعهد. أبحث عن تربص نهاية الدراسة من فيفري 2027 لتطوير تطبيق ويب داخل مؤسسة.'],
+f1:['enregistrements chargés par mon pipeline ETL','records loaded by my ETL pipeline','سجل حمّله خط ETL الخاص بي'],f2:['alertes de force brute repérées en SQL','brute-force alerts spotted with SQL','تنبيه قوة غاشمة اكتُشف عبر SQL'],f3:['tentative réussie dans ces alertes','successful attempts among them','محاولة ناجحة بينها'],f4:['langues parlées','spoken languages','لغات'],
+edu_d:['Diplôme prévu en 2027','Degree expected 2027','الشهادة المنتظرة 2027'],edu_t:['Licence en E-Business (Informatique de gestion), 3ᵉ année','Bachelor in E-Business (Business Computing), 3rd year','إجازة في الأعمال الإلكترونية (إعلامية التصرف)، السنة الثالثة'],edu_s:['ESSECT, Tunis','ESSECT, Tunis','المعهد الأعلى للعلوم الاقتصادية والتجارية بتونس'],
+s1:['Développement web','Web development','تطوير الويب'],s2:['Données & BI','Data & BI','البيانات وذكاء الأعمال'],s3:['Outils','Tools','الأدوات'],adv:['À l’aise','Confident','متمكنة'],mid:['Pratique courante','Working knowledge','معرفة عملية'],learn:['En apprentissage','Learning','أتعلم'],
+exp_l:['Deux stages et un emploi, du plus récent au plus ancien.','Two internships and one job, newest first.','تربصان ووظيفة، من الأحدث إلى الأقدم.'],
+x1d:['1 – 31 août 2026','Aug 1 – 31, 2026','1 – 31 أوت 2026'],x1t:['Stagiaire BI','BI Intern','متربصة ذكاء أعمال'],x1c:['Analyse SIEM Wazuh','Wazuh SIEM analysis','تحليل Wazuh SIEM'],
+x1a:['Restauration d’une base PostgreSQL de 815 000+ alertes ; l’analyse SQL révèle un schéma de force brute (MITRE T1110) sur 37 000+ alertes, sans aucune tentative réussie.','Restored a PostgreSQL database of 815,000+ alerts; SQL analysis revealed a brute-force pattern (MITRE T1110) across 37,000+ alerts, none successful.','استعادة قاعدة PostgreSQL تضم 815000+ تنبيه؛ كشف تحليل SQL نمط قوة غاشمة (MITRE T1110) في 37000+ تنبيه دون أي محاولة ناجحة.'],
+x1b:['Entrepôt en étoile (1 table de faits, 5 dimensions) et pipeline ETL Python (SQLAlchemy) rechargeable : 815 738 enregistrements.','Star-schema warehouse (1 fact table, 5 dimensions) and a reloadable Python ETL pipeline (SQLAlchemy): 815,738 records.','مستودع نجمي (جدول حقائق و5 أبعاد) وخط ETL بلغة Python قابل لإعادة التحميل: 815738 سجلا.'],
+x1c2:['Exploration avec Pandas, Matplotlib, Seaborn et tableau de bord Tableau (KPI, évolution, filtres).','Exploration with Pandas, Matplotlib, Seaborn and a Tableau dashboard (KPIs, trends, filters).','استكشاف عبر Pandas وMatplotlib وSeaborn ولوحة Tableau (مؤشرات، تطور، مرشحات).'],
+x2d:['Août 2025 – Mars 2026 (7 mois)','Aug 2025 – Mar 2026 (7 months)','أوت 2025 – مارس 2026 (7 أشهر)'],x2t:['Hôtesse d’accueil & service client','Receptionist & customer service','موظفة استقبال وخدمة عملاء'],
+x2a:['Accueil des clients et supervision de la salle de lecture.','Welcoming customers and supervising the reading room.','استقبال الحرفاء والإشراف على قاعة المطالعة.'],x2b:['Traitement des paiements en ligne des adhérents.','Processing members’ online payments.','معالجة الدفعات الإلكترونية للمنخرطين.'],
+x3d:['Juillet – Août 2024','July – August 2024','جويلية – أوت 2024'],x3t:['Stagiaire','Intern','متربصة'],x3c:['SRTB · Société Régionale de Transport de Bizerte','SRTB · Regional Transport Company of Bizerte','SRTB · الشركة الجهوية للنقل ببنزرت'],
+x3a:['Rotation RH, commercial, finance, service client et documents pour comprendre le fonctionnement d’une entreprise de transport.','Rotation through HR, sales, finance, customer service and documents to understand how a transport company runs.','التنقل بين الموارد البشرية والتجاري والمالية وخدمة الحرفاء والوثائق لفهم سير شركة نقل.'],x3b:['Accompagnement d’un client pour la location d’un bus ; traitement des demandes d’abonnement.','Helped a client rent a bus for an event; handled subscription requests.','مرافقة حريف في كراء حافلة لمناسبة ومعالجة طلبات الاشتراك.'],
+proj_l:['Un projet d’équipe, un projet en solo.','One team project, one solo project.','مشروع جماعي ومشروع فردي.'],
+p1r:['Projet académique · Cheffe de projet','Academic project · Project lead','مشروع أكاديمي · قائدة المشروع'],p1d:['Plateforme pour créer des défis, soumettre des travaux et voter.','A platform to create challenges, submit work and vote.','منصة لإنشاء التحديات وتقديم الأعمال والتصويت.'],
+p1a:['PHP natif, architecture MVC, API REST, MySQL (PDO).','Native PHP, MVC architecture, REST API, MySQL (PDO).','PHP أصلي وهندسة MVC وREST API وMySQL (PDO).'],p1b:['Mots de passe hachés, protection SQLi / XSS / CSRF, pagination, tableau de bord admin.','Hashed passwords, SQLi / XSS / CSRF protection, pagination, admin dashboard.','تجزئة كلمات المرور وحماية SQLi / XSS / CSRF وترقيم ولوحة مشرف.'],
+p2r:['Stage FUBA · En autonomie','FUBA internship · Solo','تربص FUBA · بشكل فردي'],p2d:['Du journal de sécurité brut au tableau de bord décisionnel.','From raw security logs to a decision dashboard.','من سجلات الأمن الخام إلى لوحة قرار.'],
+p2a:['Entrepôt en étoile et pipeline ETL rechargeable.','Star-schema warehouse and reloadable ETL pipeline.','مستودع نجمي وخط ETL قابل لإعادة التحميل.'],p2b:['Dashboard Tableau interactif sur 815 738 alertes.','Interactive Tableau dashboard on 815,738 alerts.','لوحة Tableau تفاعلية على 815738 تنبيها.'],
+labs_l:['Petits outils à essayer directement ici.','Small tools you can try right here.','أدوات صغيرة يمكنك تجربتها هنا مباشرة.'],
+l1:['Calculateur de marge','Margin calculator','حاسبة الهامش'],l1a:['Coût HT (DT)','Cost excl. VAT (DT)','التكلفة دون ضريبة (د.ت)'],l1b:['Prix de vente HT (DT)','Selling price excl. VAT (DT)','سعر البيع دون ضريبة (د.ت)'],tva:['TVA 19 %, indicatif.','19 % VAT, indicative.','ضريبة 19%، للإشارة فقط.'],
+l2:['Générateur de mot de passe','Password generator','مولد كلمات المرور'],len:['Longueur','Length','الطول'],gen:['Générer','Generate','توليد'],copy:['Copier','Copy','نسخ'],copied:['Copié','Copied','تم النسخ'],
+l3:['Minuteur Pomodoro','Pomodoro timer','مؤقت بومودورو'],start:['Démarrer','Start','ابدأ'],pause:['Pause','Pause','إيقاف'],reset:['Réinitialiser','Reset','إعادة'],
+l4:['Inscription PHP + MySQL','PHP + MySQL sign-up','تسجيل PHP + MySQL'],l4d:['PDO, requêtes préparées et mot de passe haché. À tester avec WampServer.','PDO, prepared statements and hashed password. Test it with WampServer.','PDO واستعلامات مهيأة وكلمة مرور مجزأة. جرّبه عبر WampServer.'],
+e1t:['Bénévole à l’ASSEB','Volunteer at ASSEB','متطوعة في ASSEB'],e1d:['Association des Sports Subaquatiques et de l’Environnement de Bizerte : campagnes de nettoyage des plages et de la mer.','Bizerte underwater sports and environment association: beach and sea cleanup campaigns.','جمعية الرياضات تحت المائية والبيئة ببنزرت: حملات تنظيف الشواطئ والبحر.'],
+e2t:['Plongeuse sportive & nageuse','Sport diver & swimmer','غواصة رياضية وسباحة'],e2d:['Brevet de plongeur sportif 1 et ancienne nageuse de compétition à l’ASSEB : discipline, endurance, esprit d’équipe.','Sport Diver Level 1 certificate and former competitive swimmer at ASSEB: discipline, endurance, teamwork.','شهادة غواص رياضي مستوى 1 وسباحة سابقة في المنافسات: انضباط وتحمل وروح الفريق.'],
+ar_:['Arabe','Arabic','العربية'],fr_:['Français','French','الفرنسية'],en_:['Anglais','English','الإنجليزية'],native:['Langue maternelle','Native','لغة أم'],fluent:['Courant','Fluent','بطلاقة'],upper:['Intermédiaire avancé','Upper intermediate','متوسط متقدم'],
+c_t:['Travaillons ensemble','Let’s work together','لنعمل معا'],c_l:['Une question ou une offre de stage ? Écrivez-moi.','A question or an internship offer? Write to me.','سؤال أو عرض تربص؟ راسلني.'],tel:['Téléphone','Phone','الهاتف'],
+ph_n:['Votre nom','Your name','اسمك'],ph_e:['Votre email','Your email','بريدك الإلكتروني'],ph_m:['Votre message','Your message','رسالتك'],send:['Envoyer le message','Send message','إرسال الرسالة'],ok:['Message envoyé, merci !','Message sent, thank you!','تم الإرسال، شكرا!'],fh:['Envoyez-moi un message','Send me a message','أرسل لي رسالة'],l5:['Calculatrice','Calculator','آلة حاسبة'],l6:['Liste de tâches','To-do list','قائمة المهام'],l7:['Convertisseur de devises','Currency converter','محول العملات'],l8:['Quiz web','Web quiz','اختبار ويب'],l9:['Morpion','Tic-tac-toe','إكس أو'],l10:['Mini boutique en PHP','Mini PHP shop','متجر PHP صغير'],l10d:['Panier d’achat avec sessions PHP : essaie la démo ici, ou lis le vrai fichier panier.php à tester avec WampServer.','PHP session shopping cart: try the demo here, or read the real panier.php to test with WampServer.','سلة تسوق بجلسات PHP: جرّب العرض هنا أو اقرأ ملف panier.php الحقيقي لتجربته عبر WampServer.'],demo:['▶ Démo','▶ Demo','▶ عرض'],code:['</> Code PHP','</> PHP code','</> كود PHP'],add:['Ajouter','Add','إضافة'],empty:['Panier vide','Cart is empty','السلة فارغة'],clear:['Vider le panier','Empty cart','إفراغ السلة'],dl:['Télécharger panier.php','Download panier.php','تحميل panier.php'],turn:['Tour de','Turn:','دور'],replay:['Rejouer','Replay','إعادة'],todoph:['Nouvelle tâche…','New task…','مهمة جديدة…'],rate:['Taux modifiable, indicatif uniquement.','Editable rate, indicative only.','السعر قابل للتعديل، للإشارة فقط.'],cart:['Panier','Cart','السلة'],
+menu:['Menu','Menu','القائمة'],skills_l:['Le web pour construire, les données pour décider.','Web to build with, data to decide with.','الويب للبناء، والبيانات لاتخاذ القرار.'],
+about1:['Je suis étudiante en dernière année de Licence E-Business à l’ESSECT, à Tunis. Ce qui me motive : partir d’un besoin concret et en faire un outil qui fonctionne, qu’il s’agisse d’une application web ou d’un tableau de bord.','I’m a final-year E-Business student at ESSECT in Tunis. What drives me: starting from a real need and turning it into a tool that works, whether a web app or a dashboard.','أنا طالبة في السنة الأخيرة إجازة أعمال إلكترونية بالمعهد الأعلى للعلوم الاقتصادية والتجارية بتونس. يحفزني أن أنطلق من حاجة حقيقية وأحولها إلى أداة تعمل، سواء تطبيق ويب أو لوحة قيادة.'],
+about2:['Côté web, je travaille en PHP, Laravel, JavaScript et MySQL. Côté données, en SQL, Python et Tableau. J’ai dirigé l’équipe de ChallengeHub, puis mené seule un projet BI complet pendant mon stage chez FUBA.','On the web side I use PHP, Laravel, JavaScript and MySQL; on the data side SQL, Python and Tableau. I led the ChallengeHub team, then ran a complete BI project on my own during my FUBA internship.','في الويب أعمل بـ PHP وLaravel وJavaScript وMySQL، وفي البيانات بـ SQL وPython وTableau. قدت فريق ChallengeHub ثم أنجزت وحدي مشروع ذكاء أعمال كاملا خلال تربصي في FUBA.'],
+about3:['En dehors de l’écran, la plongée sportive et la natation de compétition m’ont appris la discipline et l’esprit d’équipe, que je retrouve dans ma façon de travailler.','Away from the screen, sport diving and competitive swimming taught me discipline and teamwork, which I bring to the way I work.','خارج الشاشة، علمتني الغوص الرياضي والسباحة التنافسية الانضباط وروح الفريق، وأجدهما في طريقة عملي.'],
+ab_h:['En bref','At a glance','باختصار'],ab1l:['Recherche','Looking for','أبحث عن'],ab1v:['Stage PFE · février 2027','PFE internship · February 2027','تربص نهاية الدراسة · فيفري 2027'],ab2l:['Objectif','Goal','الهدف'],ab2v:['Concevoir une application web en entreprise','Build a web application in a company','تطوير تطبيق ويب داخل مؤسسة'],ab3l:['Profil','Profile','الملف'],ab3v:['Développement web + Business Intelligence','Web development + Business Intelligence','تطوير الويب + ذكاء الأعمال'],ab4l:['Basée à','Based in','المقر'],ab4v:['Tunis, Tunisie','Tunis, Tunisia','تونس، تونس'],
+ko:['Échec de l’envoi. Écrivez-moi par email.','Sending failed. Please email me.','فشل الإرسال. راسلني بالبريد.']
+};
+let L=0;
+function lang(i){L=i;const h=document.documentElement;h.lang=['fr','en','ar'][i];h.dir=i==2?'rtl':'ltr';
+ $$('[data-t]').forEach(e=>e.textContent=T[e.dataset.t][i]);$$('[data-p]').forEach(e=>e.placeholder=T[e.dataset.p][i]);
+ $$('#lg button').forEach(b=>b.classList.toggle('on',+b.dataset.l===i));
+ $('#st').textContent=T[run?'pause':'start'][i];margin();relab();try{localStorage.setItem('lang',i)}catch(e){}}
+$$('#lg button').forEach(b=>b.onclick=()=>lang(+b.dataset.l));
+/* theme */
+function theme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}}
+let st0;try{st0=localStorage.getItem('theme')}catch(e){}
+theme(st0||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+$('#th').onclick=()=>theme(document.documentElement.dataset.theme=='dark'?'light':'dark');
+/* drawer */
+const sd=$('#side'),vl=$('#veil'),tg=()=>{sd.classList.toggle('open');vl.classList.toggle('open')};
+$('#bg').onclick=tg;vl.onclick=tg;$$('#snav a').forEach(a=>a.onclick=()=>{if(sd.classList.contains('open'))tg()});
+/* active section + heading underline */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');
+ $$('#snav a,#tnav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))}}),{rootMargin:'-35% 0px -55% 0px'});
+$$('section').forEach(s=>io.observe(s));
+/* marquee */
+const techs=['PHP','Laravel','JavaScript','MySQL','PostgreSQL','Python','Pandas','ETL','Tableau','Git','SQLAlchemy','MVC'];
+$('#mq').innerHTML=[...techs,...techs].map(t=>'<span>'+t+'</span>').join('');
+/* hero SQL typing */
+const q="SELECT name, goal, start FROM aya;",qe=$('#q');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){qe.textContent=q;$('#res').classList.add('show')}
+else{let i=0;const t=setInterval(()=>{qe.textContent=q.slice(0,++i);if(i>=q.length){clearInterval(t);setTimeout(()=>$('#res').classList.add('show'),350)}},55)}
+/* spotlight */
+$$('.glow').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
+/* labs: margin */
+function margin(){const h=+$('#ht').value||0,p=+$('#pv').value||0,m=p-h,pc=p?m/p*100:0;
+ $('#mo').textContent=(L==1?'Margin: ':L==2?'الهامش: ':'Marge : ')+m.toFixed(2)+' DT ('+pc.toFixed(1)+' %) · TTC '+(p*1.19).toFixed(2)+' DT'}
+$('#ht').oninput=$('#pv').oninput=margin;
+/* labs: password */
+function gen(){const n=+$('#len').value,c='abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#$%&*?',a=new Uint32Array(n);crypto.getRandomValues(a);$('#pw').textContent=[...a].map(x=>c[x%c.length]).join('');$('#ln').textContent=n}
+$('#gen').onclick=gen;$('#len').oninput=gen;
+function cp(txt,btn){const old=btn.textContent;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{btn.textContent=T.copied[L];setTimeout(()=>btn.textContent=old,1400)}).catch(()=>{})}
+$('#cp').onclick=()=>cp($('#pw').textContent,$('#cp'));$('#cphp').onclick=()=>cp($('#php').textContent,$('#cphp'));
+/* labs: pomodoro */
+let sec=1500,run=null;const draw=()=>$('#ck').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
+$('#st').onclick=()=>{if(run){clearInterval(run);run=null}else run=setInterval(()=>{if(--sec<=0){sec=0;clearInterval(run);run=null;$('#st').textContent=T.start[L]}draw()},1000);$('#st').textContent=T[run?'pause':'start'][L]};
+$('#rs').onclick=()=>{clearInterval(run);run=null;sec=1500;draw();$('#st').textContent=T.start[L]};
+/* contact */
+$('#cf').onsubmit=async e=>{e.preventDefault();const f=e.target,fb=$('#fb'),d=new FormData(f);
+ if(FORM_ID==='YOUR_FORM_ID'){location.href='mailto:ayakocht79@gmail.com?subject='+encodeURIComponent('Portfolio – '+d.get('name'))+'&body='+encodeURIComponent(d.get('message')+'\n\n'+d.get('name')+' ('+d.get('email')+')');return}
+ try{const r=await fetch('https://formspree.io/f/'+FORM_ID,{method:'POST',body:d,headers:{Accept:'application/json'}});if(!r.ok)throw 0;fb.textContent=T.ok[L];f.reset()}catch(x){fb.textContent=T.ko[L]}};
+/* background code */
+const sn=["SELECT * FROM alerts WHERE rule = 'T1110';","$pdo->prepare('INSERT INTO users ...');","df.groupby('hour').size()","git commit -m \"feat: dashboard\"","<?php echo htmlspecialchars($msg); ?>","pd.read_sql(query, engine)","CREATE TABLE fact_alerts (id INT);","Route::get('/challenges', ...);","fetch('/api/challenges')","etl.load(df)","SELECT COUNT(*) FROM users;","if ($mdp !== '') { ... }"];
+for(let i=0;i<(innerWidth<700?7:16);i++){const e=document.createElement('span');e.textContent=sn[i%sn.length];e.className='c'+(i%3+1);e.style.left=Math.random()*85+'%';e.style.top=Math.random()*95+'%';e.style.animationDuration=(34+Math.random()*30)+'s';e.style.animationDelay=-Math.random()*40+'s';$('#bgfx').append(e)}
+/* calculator */
+const ks='C ( ) / 7 8 9 * 4 5 6 - 1 2 3 + 0 . ⌫ ='.split(' ');let ex='';
+$('#ck2').innerHTML=ks.map(k=>`<button class="${k=='='?'eq':k=='C'?'clr':'/*-+()⌫'.includes(k)?'op':'num'}" data-k="${k}">${k}</button>`).join('');
+$('#ck2').onclick=e=>{const k=e.target.dataset.k;if(!k)return;if(k=='C')ex='';else if(k=='⌫')ex=ex.slice(0,-1);else if(k=='='){if(/^[\d+\-*/().\s]+$/.test(ex)){try{const r=Function('return '+ex)();ex=Number.isFinite(r)?String(+r.toFixed(8)):''}catch(x){ex=''}}}else ex+=k;$('#cd').textContent=ex||'0'};
+/* todo */
+function addT(){const v=$('#ti').value.trim();if(!v)return;const li=document.createElement('li'),sp=document.createElement('span'),x=document.createElement('button');sp.textContent=v;li.onclick=()=>li.classList.toggle('done');x.textContent='×';x.onclick=ev=>{ev.stopPropagation();li.remove()};li.append(sp,x);$('#tdl').append(li);$('#ti').value=''}
+$('#ta').onclick=addT;$('#ti').onkeydown=e=>{if(e.key=='Enter')addT()};
+/* converter */
+const pairs=[['EUR → TND',3.4],['USD → TND',3.1],['TND → EUR',0.29],['TND → USD',0.32]];
+$('#cs').innerHTML=pairs.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
+const cv=()=>{$('#co').textContent=((+$('#ca').value||0)*(+$('#cr').value||0)).toFixed(2)+' '+pairs[$('#cs').value][0].split('→ ')[1]};
+$('#cs').onchange=()=>{$('#cr').value=pairs[$('#cs').value][1];cv()};$('#ca').oninput=$('#cr').oninput=cv;cv();
+/* quiz */
+const Q=[[['Que signifie HTML ?','What does HTML stand for?'],['HyperText Markup Language','High Tech Modern Language','Home Tool Markup'],0],[['Quel langage s’exécute côté serveur ?','Which language runs server-side?'],['CSS','PHP','HTML'],1],[['Quelle requête SQL lit des données ?','Which SQL statement reads data?'],['SELECT','INSERT','DROP'],0]];let qi=0,qs=0;
+function quiz(){const b=$('#qz'),l=Math.min(L,1);if(qi>=Q.length){b.innerHTML=`<div class="out">${qs} / ${Q.length}</div><div class="row"><button class="btn alt" id="qr">${T.replay[L]}</button></div>`;$('#qr').onclick=()=>{qi=qs=0;quiz()};return}
+ const q=Q[qi];b.innerHTML=`<p><b>${q[0][l]}</b></p><div class="opts">${q[1].map((o,i)=>`<button class="btn alt" data-i="${i}">${o}</button>`).join('')}</div>`;
+ const bs=b.querySelectorAll('.opts button');bs.forEach(bt=>bt.onclick=()=>{const ok=+bt.dataset.i==q[2];if(ok)qs++;bt.style.background=ok?'#bfe8cf':'#f3b8be';bt.style.color='#1c1620';bs.forEach(x=>x.disabled=true);setTimeout(()=>{qi++;quiz()},800)})}
+/* tic-tac-toe */
+let bd=Array(9).fill(''),tn='X',over=false;const W=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+$('#tb').innerHTML=bd.map((_,i)=>`<button data-i="${i}"></button>`).join('');
+$('#tb').onclick=e=>{const i=e.target.dataset.i;if(i===undefined||bd[i]||over)return;bd[i]=tn;e.target.textContent=tn;e.target.className=tn;const ts=$('#ts');
+ if(W.some(w=>w.every(k=>bd[k]==tn))){over=true;ts.textContent='🏆 '+tn}else if(bd.every(x=>x)){over=true;ts.textContent='='}else{tn=tn=='X'?'O':'X';ts.textContent=T.turn[L]+' '+tn}};
+$('#tr').onclick=()=>{bd.fill('');tn='X';over=false;$('#tb').querySelectorAll('button').forEach(b=>{b.textContent='';b.className=''});$('#ts').textContent=T.turn[L]+' X'};
+/* shop */
+const P=[['Clavier',45],['Souris',25],['Casque',80]];let cart={};
+function shop(){$('#sp').innerHTML=P.map(p=>`<div class="pr"><span>${p[0]} <b>${p[1]} DT</b></span><button class="btn" data-a="${p[0]}">${T.add[L]}</button></div>`).join('');
+ let tot=0;const it=Object.entries(cart);$('#sc').innerHTML=it.length?it.map(([n,q])=>{tot+=q*P.find(p=>p[0]==n)[1];return`<div>${n} × ${q}</div>`}).join(''):`<div style="color:var(--mute)">${T.empty[L]}</div>`;$('#stt').textContent='Total : '+tot+' DT'}
+$('#sp').onclick=e=>{const a=e.target.dataset.a;if(a){cart[a]=(cart[a]||0)+1;shop()}};$('#sx').onclick=()=>{cart={};shop()};
+const SHOP=String.raw`<?php
+session_start();
+$produits = ['Clavier' => 45, 'Souris' => 25, 'Casque' => 80];
+if (isset($_POST['ajouter']) && isset($produits[$_POST['ajouter']])) {
+  $n = $_POST['ajouter'];
+  $_SESSION['panier'][$n] = ($_SESSION['panier'][$n] ?? 0) + 1;
+}
+if (isset($_POST['vider'])) { unset($_SESSION['panier']); }
+$total = 0;
+?>
+<?php foreach ($produits as $nom => $prix): ?>
+  <form method="post">
+    <?= htmlspecialchars($nom) ?> : <?= $prix ?> DT
+    <button name="ajouter" value="<?= htmlspecialchars($nom) ?>">Ajouter</button>
+  </form>
+<?php endforeach; ?>
+<h3>Panier</h3>
+<?php foreach ($_SESSION['panier'] ?? [] as $nom => $qte):
+  $total += $produits[$nom] * $qte; ?>
+  <p><?= htmlspecialchars($nom) ?> × <?= $qte ?></p>
+<?php endforeach; ?>
+<p>Total : <?= $total ?> DT</p>
+<form method="post"><button name="vider">Vider le panier</button></form>
+`;
+$('#shopcode').textContent=SHOP;
+function tab(c){$('#sdemo').hidden=c;$('#scode').hidden=!c;$('#tdm').classList.toggle('alt',c);$('#tcd').classList.toggle('alt',!c)}
+$('#tdm').onclick=()=>tab(false);$('#tcd').onclick=()=>tab(true);
+$('#cps').onclick=()=>cp(SHOP,$('#cps'));
+$('#dls').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([SHOP],{type:'text/plain'}));a.download='panier.php';a.click()};
+function relab(){quiz();shop();if(!over&&!bd.some(x=>x))$('#ts').textContent=T.turn[L]+' X'}
+gen();let s0;try{s0=+localStorage.getItem('lang')||0}catch(e){s0=0}lang(s0);
+})();
+</script>
+</body>
+</html>
